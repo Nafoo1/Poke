@@ -3,28 +3,51 @@
   "products": [
     {
       "name": "Scarlet & Violet Booster Bundle",
+      "set": "Scarlet & Violet",
       "retailer": "Pokemon Center",
       "url": "https://www.pokemoncenter.com/product/290-85210/scarlet-violet-booster-bundle"
     },
     {
-      "name": "Surging Sparks Booster Bundle",
-      "retailer": "Pokemon Center",
-      "url": "https://www.pokemoncenter.com/product/290-85716/surging-sparks-booster-bundle"
-    },
-    {
-      "name": "Pokemon TCG Scarlet & Violet Booster Pack",
+      "name": "Scarlet & Violet Booster Pack",
+      "set": "Scarlet & Violet",
       "retailer": "Target",
       "url": "https://www.target.com/p/pok-mon-trading-card-game-scarlet-violet-booster-pack/-/A-88586387"
     },
     {
-      "name": "Pokemon TCG Surging Sparks Booster Pack",
+      "name": "Scarlet & Violet Booster Pack",
+      "set": "Scarlet & Violet",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-booster-pack/6529460.p"
+    },
+    {
+      "name": "Surging Sparks Booster Bundle",
+      "set": "Surging Sparks",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/290-85716/surging-sparks-booster-bundle"
+    },
+    {
+      "name": "Surging Sparks Booster Pack",
+      "set": "Surging Sparks",
       "retailer": "Walmart",
       "url": "https://www.walmart.com/ip/Pokemon-Trading-Card-Game-Surging-Sparks-Booster-Pack/14028291434"
     },
     {
-      "name": "Pokemon TCG Scarlet & Violet Booster Pack",
-      "retailer": "Best Buy",
-      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-booster-pack/6529460.p"
+      "name": "Prismatic Evolutions Elite Trainer Box",
+      "set": "Prismatic Evolutions",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/290-85856/prismatic-evolutions-elite-trainer-box"
+    },
+    {
+      "name": "Prismatic Evolutions Booster Bundle",
+      "set": "Prismatic Evolutions",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/pokemon-trading-card-game-prismatic-evolutions-booster-bundle/-/A-92122797"
+    },
+    {
+      "name": "Prismatic Evolutions Booster Pack",
+      "set": "Prismatic Evolutions",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/Pokemon-TCG-Prismatic-Evolutions-Booster-Pack/13736786198"
     }
   ]
 }

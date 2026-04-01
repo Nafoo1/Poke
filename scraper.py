@@ -2,13 +2,20 @@
 Pokemon Pack Stock Scraper
 Monitors Pokemon TCG product stock across Pokemon Center, Target, Walmart, and Best Buy.
 Sends email alerts when items come back in stock.
+
+Usage:
+    python3 scraper.py                        # monitor all sets
+    python3 scraper.py --set "Surging Sparks" # monitor one set only
+    python3 scraper.py --list-sets            # show all configured sets
 """
 
+import argparse
 import json
 import logging
 import os
 import smtplib
 import time
+from collections import defaultdict
 from datetime import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -196,15 +203,22 @@ def send_email_alert(in_stock_items: list):
 
     subject = f"[Pokemon Stock Alert] {len(in_stock_items)} item(s) now in stock!"
 
-    lines = ["The following Pokemon packs are now in stock:\n"]
+    # Group items by set for a cleaner email
+    by_set = defaultdict(list)
     for item in in_stock_items:
-        lines += [
-            f"  Product : {item['name']}",
-            f"  Retailer: {item['retailer']}",
-            f"  Status  : {item['status']}",
-            f"  Link    : {item['url']}",
-            "",
-        ]
+        by_set[item.get("set", "Unknown Set")].append(item)
+
+    lines = ["The following Pokemon packs are now in stock:\n"]
+    for set_name, items in sorted(by_set.items()):
+        lines.append(f"== {set_name} ==")
+        for item in items:
+            lines += [
+                f"  Product : {item['name']}",
+                f"  Retailer: {item['retailer']}",
+                f"  Status  : {item['status']}",
+                f"  Link    : {item['url']}",
+                "",
+            ]
     lines.append("Happy hunting!")
     body = "\n".join(lines)
 
@@ -228,6 +242,19 @@ def send_email_alert(in_stock_items: list):
 # Main loop
 # ---------------------------------------------------------------------------
 
+def filter_products_by_set(products: list, set_name: str) -> list:
+    """Return only products whose 'set' field matches set_name (case-insensitive)."""
+    target = set_name.lower()
+    matched = [p for p in products if p.get("set", "").lower() == target]
+    if not matched:
+        available = sorted({p.get("set", "Unknown") for p in products})
+        raise ValueError(
+            f"No products found for set '{set_name}'. "
+            f"Available sets: {', '.join(available)}"
+        )
+    return matched
+
+
 def check_all_products(products: list) -> list:
     session = requests.Session()
     session.headers.update(HEADERS)
@@ -238,19 +265,20 @@ def check_all_products(products: list) -> list:
         url = product["url"]
         name = product["name"]
         retailer = product.get("retailer", "Unknown")
+        set_name = product.get("set", "Unknown Set")
 
         checker = get_checker(url)
         if not checker:
             logger.warning(f"No checker available for URL: {url}")
             continue
 
-        logger.info(f"Checking: {name} [{retailer}]")
+        logger.info(f"Checking: {name} [{retailer}] (Set: {set_name})")
         in_stock, status = checker(url, session)
 
         if in_stock is True:
             logger.info(f"  -> IN STOCK ({status})")
             in_stock_items.append(
-                {"name": name, "retailer": retailer, "url": url, "status": status}
+                {"name": name, "set": set_name, "retailer": retailer, "url": url, "status": status}
             )
         elif in_stock is False:
             logger.info(f"  -> Not available ({status})")
@@ -263,11 +291,44 @@ def check_all_products(products: list) -> list:
 
 
 def run():
+    parser = argparse.ArgumentParser(description="Pokemon Pack Stock Scraper")
+    parser.add_argument(
+        "--set", "-s",
+        dest="set_name",
+        metavar="SET_NAME",
+        help='Monitor only a specific set, e.g. --set "Surging Sparks"',
+    )
+    parser.add_argument(
+        "--list-sets",
+        action="store_true",
+        help="List all configured sets and exit",
+    )
+    args = parser.parse_args()
+
     with open("config.json") as f:
         config = json.load(f)
 
+    all_products = config["products"]
+
+    if args.list_sets:
+        sets = sorted({p.get("set", "Unknown") for p in all_products})
+        print("Configured sets:")
+        for s in sets:
+            count = sum(1 for p in all_products if p.get("set") == s)
+            print(f"  {s}  ({count} product URL(s))")
+        return
+
+    if args.set_name:
+        try:
+            products = filter_products_by_set(all_products, args.set_name)
+        except ValueError as exc:
+            logger.error(str(exc))
+            return
+        logger.info(f"Filtering to set: {args.set_name}")
+    else:
+        products = all_products
+
     interval_minutes = config.get("check_interval_minutes", 30)
-    products = config["products"]
 
     logger.info("Pokemon Pack Stock Scraper started")
     logger.info(f"Monitoring {len(products)} product(s) every {interval_minutes} minute(s)")
