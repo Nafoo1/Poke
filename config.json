@@ -1,0 +1,30 @@
+{
+  "check_interval_minutes": 30,
+  "products": [
+    {
+      "name": "Scarlet & Violet Booster Bundle",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/290-85210/scarlet-violet-booster-bundle"
+    },
+    {
+      "name": "Surging Sparks Booster Bundle",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/290-85716/surging-sparks-booster-bundle"
+    },
+    {
+      "name": "Pokemon TCG Scarlet & Violet Booster Pack",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/pok-mon-trading-card-game-scarlet-violet-booster-pack/-/A-88586387"
+    },
+    {
+      "name": "Pokemon TCG Surging Sparks Booster Pack",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/Pokemon-Trading-Card-Game-Surging-Sparks-Booster-Pack/14028291434"
+    },
+    {
+      "name": "Pokemon TCG Scarlet & Violet Booster Pack",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-booster-pack/6529460.p"
+    }
+  ]
+}
