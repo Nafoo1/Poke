@@ -1,23 +1,73 @@
 {
   "check_interval_minutes": 30,
+  "zip_code": "YOUR_ZIP_CODE",
+  "instore_radius_miles": 25,
   "products": [
     {
       "name": "Scarlet & Violet Booster Bundle",
       "set": "Scarlet & Violet",
       "retailer": "Pokemon Center",
-      "url": "https://www.pokemoncenter.com/product/290-85210/scarlet-violet-booster-bundle"
+      "url": "https://www.pokemoncenter.com/product/184-85337/pokemon-tcg-scarlet-and-violet-booster-bundle-6-packs"
     },
     {
-      "name": "Scarlet & Violet Booster Pack",
-      "set": "Scarlet & Violet",
-      "retailer": "Target",
-      "url": "https://www.target.com/p/pok-mon-trading-card-game-scarlet-violet-booster-pack/-/A-88586387"
+      "name": "Paldea Evolved Booster Bundle",
+      "set": "Paldea Evolved",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/185-85362/pokemon-tcg-scarlet-and-violet-paldea-evolved-booster-bundle-6-packs"
     },
     {
-      "name": "Scarlet & Violet Booster Pack",
-      "set": "Scarlet & Violet",
+      "name": "Obsidian Flames Booster Bundle",
+      "set": "Obsidian Flames",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/186-85387/pokemon-tcg-scarlet-and-violet-obsidian-flames-booster-bundle-6-packs"
+    },
+    {
+      "name": "Paradox Rift Booster Bundle",
+      "set": "Paradox Rift",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/187-85412/pokemon-tcg-scarlet-and-violet-paradox-rift-sleeved-booster-bundle-6-packs"
+    },
+    {
+      "name": "Paldean Fates Booster Bundle",
+      "set": "Paldean Fates",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/699-85739/pokemon-tcg-scarlet-and-violet-paldean-fates-booster-bundle"
+    },
+    {
+      "name": "Temporal Forces Booster Bundle",
+      "set": "Temporal Forces",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/188-85655/pokemon-tcg-scarlet-and-violet-temporal-forces-booster-bundle-6-packs"
+    },
+    {
+      "name": "Twilight Masquerade Booster Bundle",
+      "set": "Twilight Masquerade",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/189-85398/pokemon-tcg-scarlet-and-violet-twilight-masquerade-booster-bundle-6-packs"
+    },
+    {
+      "name": "Shrouded Fable Booster Bundle",
+      "set": "Shrouded Fable",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/290-41352/pokemon-tcg-scarlet-and-violet-shrouded-fable-booster-bundle-6-packs"
+    },
+    {
+      "name": "Stellar Crown Booster Bundle",
+      "set": "Stellar Crown",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/190-85920/pokemon-tcg-scarlet-and-violet-stellar-crown-booster-bundle-6-packs"
+    },
+    {
+      "name": "Stellar Crown Booster Bundle (6pk)",
+      "set": "Stellar Crown",
       "retailer": "Best Buy",
-      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-booster-pack/6529460.p"
+      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-stellar-crown-6pk-booster-bundle/6588397.p"
+    },
+    {
+      "name": "Stellar Crown Sleeved Booster",
+      "set": "Stellar Crown",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-stellar-crown-sleeved-booster-styles-may-vary/6588401.p"
     },
     {
       "name": "Surging Sparks Booster Bundle",
@@ -26,10 +76,16 @@
       "url": "https://www.pokemoncenter.com/product/290-85716/surging-sparks-booster-bundle"
     },
     {
-      "name": "Surging Sparks Booster Pack",
+      "name": "Surging Sparks Booster Bundle (6pk)",
       "set": "Surging Sparks",
-      "retailer": "Walmart",
-      "url": "https://www.walmart.com/ip/Pokemon-Trading-Card-Game-Surging-Sparks-Booster-Pack/14028291434"
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-surging-sparks-6-pk-booster-bundle/6598561.p"
+    },
+    {
+      "name": "Surging Sparks Sleeved Booster",
+      "set": "Surging Sparks",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/site/pokemon-trading-card-game-scarlet-violet-surging-sparks-sleeved-booster-styles-may-vary/6598560.p"
     },
     {
       "name": "Prismatic Evolutions Elite Trainer Box",
@@ -40,14 +96,50 @@
     {
       "name": "Prismatic Evolutions Booster Bundle",
       "set": "Prismatic Evolutions",
-      "retailer": "Target",
-      "url": "https://www.target.com/p/pokemon-trading-card-game-prismatic-evolutions-booster-bundle/-/A-92122797"
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-scarlet-violet-prismatic-evolutions-booster-bundle/JJG2TL23JK"
     },
     {
-      "name": "Prismatic Evolutions Booster Pack",
+      "name": "Prismatic Evolutions Elite Trainer Box",
       "set": "Prismatic Evolutions",
-      "retailer": "Walmart",
-      "url": "https://www.walmart.com/ip/Pokemon-TCG-Prismatic-Evolutions-Booster-Pack/13736786198"
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-scarlet-violet-prismatic-evolutions-elite-trainer-box/JJG2TLCW3L"
+    },
+    {
+      "name": "Journey Together Booster Bundle",
+      "set": "Journey Together",
+      "retailer": "Pokemon Center",
+      "url": "https://www.pokemoncenter.com/product/100-10341/pokemon-tcg-scarlet-and-violet-journey-together-booster-bundle-6-packs"
+    },
+    {
+      "name": "Journey Together Sleeved Booster",
+      "set": "Journey Together",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-scarlet-violet-journey-together-sleeved-booster-styles-may-vary/JJG2TLCF3R"
+    },
+    {
+      "name": "Journey Together Elite Trainer Box",
+      "set": "Journey Together",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-scarlet-violet-journey-together-elite-trainer-box/JJG2TLCFTX"
+    },
+    {
+      "name": "Destined Rivals Sleeved Booster",
+      "set": "Destined Rivals",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-scarlet-violet-destined-rivals-sleeved-booster-styles-may-vary/JJG2TL2CVL"
+    },
+    {
+      "name": "Destined Rivals Elite Trainer Box",
+      "set": "Destined Rivals",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-scarlet-violet-destined-rivals-elite-trainer-box/JJG2TL22PF"
+    },
+    {
+      "name": "White Flare Elite Trainer Box",
+      "set": "White Flare",
+      "retailer": "Best Buy",
+      "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-scarlet-violet-white-flare-elite-trainer-box/JJG2TL28KK"
     }
   ]
 }
