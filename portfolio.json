@@ -1,0 +1,28 @@
+{
+  "title": "Portfolio Tracker",
+  "cash_pct": 18,
+  "last_updated": "2025-04-19",
+  "positions": {
+    "long_term": [
+      { "symbol": "MSFT",  "name": "Microsoft",         "buy_level": 370.0 },
+      { "symbol": "META",  "name": "Meta Platforms",    "buy_level": 470.0 },
+      { "symbol": "AMZN",  "name": "Amazon",            "buy_level": 175.0 },
+      { "symbol": "MU",    "name": "Micron Technology", "buy_level": 75.0  }
+    ],
+    "swing": [
+      { "symbol": "ORCL",  "name": "Oracle",              "buy_level": 130.0                          },
+      { "symbol": "METU",  "name": "2x META (Direxion)",  "buy_level": 20.0                           },
+      { "symbol": "MSFL",  "name": "2x MSFT (Direxion)",  "buy_level": 20.0                           },
+      { "symbol": "HOOD",  "name": "Robinhood Markets",   "buy_level": 18.0                           },
+      { "symbol": "CIFR",  "name": "Cipher Mining",       "buy_level": 4.0                            },
+      { "symbol": "ASTS",  "name": "AST SpaceMobile",     "buy_level": 73.0, "entry_price": 73.0, "new_entry": true }
+    ],
+    "etfs": [
+      { "symbol": "XEQT.TO", "name": "iShares Core Equity (TSX)",     "buy_level": 28.0  },
+      { "symbol": "XIC.TO",  "name": "iShares S&P/TSX Composite",     "buy_level": 32.0  },
+      { "symbol": "ZGLD.TO", "name": "BMO Gold ETF (TSX)",            "buy_level": 25.0  },
+      { "symbol": "EWY",     "name": "iShares MSCI South Korea",      "buy_level": 60.0  },
+      { "symbol": "SVR.TO",  "name": "Sprott Silver Miners (TSX)",    "buy_level": 18.0  }
+    ]
+  }
+}

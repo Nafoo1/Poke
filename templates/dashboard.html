@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Tracker</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #080d18;
+      --panel:    #0e1525;
+      --border:   #1c2d4a;
+      --text:     #d0daea;
+      --muted:    #5a6a82;
+      --green:    #00e676;
+      --red:      #ff4757;
+      --amber:    #ffc107;
+      --blue:     #3d9eff;
+      --purple:   #9c6bff;
+      --teal:     #00bcd4;
+      --badge-bg: #162235;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 12px; }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #fff;
+    }
+
+    .logo span { color: var(--blue); }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 230, 118, 0.1);
+      border: 1px solid rgba(0, 230, 118, 0.25);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    #timestamp { color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .refresh-btn {
+      background: var(--border);
+      border: 1px solid #243650;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.15s;
+    }
+    .refresh-btn:hover { background: #1c2d4a; }
+
+    /* ── New-entry alert banner ── */
+    .alert-banner {
+      background: linear-gradient(90deg, rgba(0,230,118,0.08) 0%, rgba(61,158,255,0.06) 100%);
+      border-bottom: 1px solid rgba(0,230,118,0.2);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .alert-tag {
+      background: var(--green);
+      color: #000;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    .alert-text { color: var(--text); }
+    .alert-text strong { color: var(--green); }
+
+    /* ── Summary cards ── */
+    .summary-row {
+      display: flex;
+      gap: 12px;
+      padding: 16px 24px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-value.green  { color: var(--green);  }
+    .card-value.amber  { color: var(--amber);  }
+    .card-value.blue   { color: var(--blue);   }
+    .card-value.purple { color: var(--purple); }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ── Section ── */
+    .section {
+      padding: 0 24px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    .section-pill {
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 1px 8px;
+    }
+
+    .pill-blue   { background: rgba(61,158,255,0.15); color: var(--blue);   border: 1px solid rgba(61,158,255,0.3); }
+    .pill-purple { background: rgba(156,107,255,0.15); color: var(--purple); border: 1px solid rgba(156,107,255,0.3); }
+    .pill-teal   { background: rgba(0,188,212,0.15); color: var(--teal);   border: 1px solid rgba(0,188,212,0.3); }
+
+    /* ── Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: #0b1220;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 10px 14px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead th:not(:first-child) { text-align: right; }
+
+    tbody tr {
+      border-top: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    tbody td {
+      padding: 11px 14px;
+      white-space: nowrap;
+    }
+
+    tbody td:not(:first-child) { text-align: right; }
+
+    /* Symbol cell */
+    .sym-cell { display: flex; align-items: center; gap: 8px; }
+
+    .sym {
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .name {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* New-entry badge */
+    .new-badge {
+      background: rgba(0,230,118,0.12);
+      color: var(--green);
+      border: 1px solid rgba(0,230,118,0.3);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    /* Price cells */
+    .price {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .chg.pos { color: var(--green); }
+    .chg.neg { color: var(--red);   }
+    .chg.flat{ color: var(--muted); }
+
+    .buy-level { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .gap-cell { font-variant-numeric: tabular-nums; font-size: 12px; }
+    .gap-cell.below { color: var(--green); }
+    .gap-cell.above { color: var(--muted); }
+
+    /* Signal badge */
+    .signal {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      border-radius: 5px;
+      padding: 2px 8px;
+    }
+
+    .signal.BUY  { background: rgba(0,230,118,0.18); color: var(--green); border: 1px solid rgba(0,230,118,0.4); }
+    .signal.NEAR { background: rgba(255,193,7,0.15);  color: var(--amber); border: 1px solid rgba(255,193,7,0.35); }
+    .signal.HOLD { background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+    .signal.dash { background: none; color: var(--muted); border: none; font-weight: 400; }
+
+    /* Entry P&L */
+    .entry-pnl { font-size: 11px; font-variant-numeric: tabular-nums; }
+    .entry-pnl.pos { color: var(--green); }
+    .entry-pnl.neg { color: var(--red); }
+
+    /* Loading shimmer */
+    .shimmer {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--border) 25%, #243650 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: 4px;
+      width: 60px; height: 14px;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────── -->
+<header>
+  <div class="header-left">
+    <div class="logo">Portfolio<span>.</span>Tracker</div>
+    <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+  </div>
+  <div class="header-right">
+    <span>Updated: <span id="timestamp">—</span></span>
+    <button class="refresh-btn" onclick="loadPrices()">↻ Refresh</button>
+  </div>
+</header>
+
+<!-- ── New-entry alert ─────────────────────────────────── -->
+<div class="alert-banner">
+  <span class="alert-tag">NEW ENTRY</span>
+  <span class="alert-text">
+    <strong>$ASTS</strong> — AST SpaceMobile entered @ <strong>$73.00</strong>
+    &nbsp;·&nbsp; Apr 19, 2025
+  </span>
+</div>
+
+<!-- ── Summary cards ──────────────────────────────────── -->
+<div class="summary-row">
+  <div class="card">
+    <div class="card-label">Cash</div>
+    <div class="card-value green">{{ portfolio.cash_pct }}%</div>
+    <div class="card-sub">Dry powder ready</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Long-term</div>
+    <div class="card-value blue">{{ portfolio.positions.long_term | length }}</div>
+    <div class="card-sub">Positions</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Swing Trades</div>
+    <div class="card-value purple">{{ portfolio.positions.swing | length }}</div>
+    <div class="card-sub">Positions</div>
+  </div>
+  <div class="card">
+    <div class="card-label">ETFs</div>
+    <div class="card-value" style="color:var(--teal)">{{ portfolio.positions.etfs | length }}</div>
+    <div class="card-sub">Positions</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Buy Signals</div>
+    <div class="card-value amber" id="buy-signal-count">—</div>
+    <div class="card-sub">Across all positions</div>
+  </div>
+</div>
+
+<!-- ── Long-term ──────────────────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">Long-term</span>
+    <span class="section-pill pill-blue">CORE HOLDINGS</span>
+  </div>
+  <div class="table-wrap">
+    <table id="tbl-longterm">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Price</th>
+          <th>Day %</th>
+          <th>Buy Level</th>
+          <th>vs. Buy</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pos in portfolio.positions.long_term %}
+        <tr data-symbol="{{ pos.symbol }}" data-buy="{{ pos.buy_level }}">
+          <td>
+            <div class="sym-cell">
+              <div>
+                <div class="sym">{{ pos.symbol }}</div>
+                <div class="name">{{ pos.name }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="price price-cell">—</td>
+          <td class="chg chg-cell">—</td>
+          <td class="buy-level">{{ "$%.2f"|format(pos.buy_level) if pos.buy_level else "—" }}</td>
+          <td class="gap-cell">—</td>
+          <td><span class="signal dash">—</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── Swing trades ────────────────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">Swing Trades</span>
+    <span class="section-pill pill-purple">ACTIVE</span>
+  </div>
+  <div class="table-wrap">
+    <table id="tbl-swing">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Price</th>
+          <th>Day %</th>
+          <th>Buy Level</th>
+          <th>vs. Buy</th>
+          <th>Entry P&amp;L</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pos in portfolio.positions.swing %}
+        <tr data-symbol="{{ pos.symbol }}" data-buy="{{ pos.buy_level }}"
+            {% if pos.entry_price %}data-entry="{{ pos.entry_price }}"{% endif %}>
+          <td>
+            <div class="sym-cell">
+              <div>
+                <div class="sym">
+                  {{ pos.symbol }}
+                  {% if pos.get('new_entry') %}<span class="new-badge">NEW</span>{% endif %}
+                </div>
+                <div class="name">{{ pos.name }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="price price-cell">—</td>
+          <td class="chg chg-cell">—</td>
+          <td class="buy-level">{{ "$%.2f"|format(pos.buy_level) if pos.buy_level else "—" }}</td>
+          <td class="gap-cell">—</td>
+          <td class="entry-pnl-cell">{% if pos.entry_price %}—{% else %}&nbsp;{% endif %}</td>
+          <td><span class="signal dash">—</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── ETFs ───────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">ETFs</span>
+    <span class="section-pill pill-teal">DIVERSIFIED</span>
+  </div>
+  <div class="table-wrap">
+    <table id="tbl-etfs">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Price</th>
+          <th>Day %</th>
+          <th>Buy Level</th>
+          <th>vs. Buy</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pos in portfolio.positions.etfs %}
+        <tr data-symbol="{{ pos.symbol }}" data-buy="{{ pos.buy_level }}">
+          <td>
+            <div class="sym-cell">
+              <div>
+                <div class="sym">{{ pos.symbol }}</div>
+                <div class="name">{{ pos.name }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="price price-cell">—</td>
+          <td class="chg chg-cell">—</td>
+          <td class="buy-level">{{ "$%.2f"|format(pos.buy_level) if pos.buy_level else "—" }}</td>
+          <td class="gap-cell">—</td>
+          <td><span class="signal dash">—</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  Prices via Yahoo Finance · Auto-refreshes every 60 s · Buy signals trigger at or below the configured buy level
+</footer>
+
+<script>
+  function fmt(n, dec = 2) {
+    return n == null ? "—" : n.toFixed(dec);
+  }
+
+  function signalClass(sig) {
+    if (sig === "BUY")  return "BUY";
+    if (sig === "NEAR") return "NEAR";
+    if (sig === "HOLD") return "HOLD";
+    return "dash";
+  }
+
+  function updateRow(row, data) {
+    const { price, change_pct, signal, buy_level, entry_price, entry_pnl_pct } = data;
+
+    // Price
+    const priceEl = row.querySelector(".price-cell");
+    priceEl.textContent = price != null ? "$" + fmt(price) : "—";
+
+    // Day change
+    const chgEl = row.querySelector(".chg-cell");
+    if (change_pct != null) {
+      const sign = change_pct >= 0 ? "+" : "";
+      chgEl.textContent = sign + fmt(change_pct) + "%";
+      chgEl.className = "chg chg-cell " + (change_pct > 0 ? "pos" : change_pct < 0 ? "neg" : "flat");
+    } else {
+      chgEl.textContent = "—";
+      chgEl.className = "chg chg-cell flat";
+    }
+
+    // Gap to buy level
+    const gapEl = row.querySelector(".gap-cell");
+    if (price != null && buy_level) {
+      const gap = ((price - buy_level) / buy_level) * 100;
+      const sign = gap <= 0 ? "" : "+";
+      gapEl.textContent = sign + fmt(gap) + "%";
+      gapEl.className = "gap-cell " + (gap <= 0 ? "below" : "above");
+    }
+
+    // Entry P&L (swing table only)
+    const pnlEl = row.querySelector(".entry-pnl-cell");
+    if (pnlEl && entry_pnl_pct != null) {
+      const sign = entry_pnl_pct >= 0 ? "+" : "";
+      pnlEl.textContent = sign + fmt(entry_pnl_pct) + "%";
+      pnlEl.className = "entry-pnl-cell entry-pnl " + (entry_pnl_pct >= 0 ? "pos" : "neg");
+    }
+
+    // Signal badge
+    const sigEl = row.querySelector(".signal");
+    const sc = signalClass(signal);
+    sigEl.textContent = signal === "—" ? "—" : signal;
+    sigEl.className = "signal " + sc;
+  }
+
+  async function loadPrices() {
+    try {
+      const res = await fetch("/api/prices");
+      const json = await res.json();
+      const prices = json.prices;
+
+      document.getElementById("timestamp").textContent = json.timestamp;
+
+      let buyCount = 0;
+
+      document.querySelectorAll("tr[data-symbol]").forEach(row => {
+        const sym = row.dataset.symbol;
+        if (prices[sym]) {
+          updateRow(row, prices[sym]);
+          if (prices[sym].signal === "BUY") buyCount++;
+        }
+      });
+
+      document.getElementById("buy-signal-count").textContent = buyCount;
+    } catch (e) {
+      console.error("Price fetch failed:", e);
+    }
+  }
+
+  // Initial load then auto-refresh every 60 s
+  loadPrices();
+  setInterval(loadPrices, 60_000);
+</script>
+
+</body>
+</html>
